@@ -1,20 +1,20 @@
-"""friday-deploy-pain: writes the entry line to entry.txt and echoes it."""
-
 import os
 
-LINE = (
-    'Deploying on Friday is just scheduling your incident for the weekend, '
-    'when the on-call is you and every bar is closed.'
-)
+WORDS = [
+    "Deploying", "on", "Friday", "is", "just", "scheduling",
+    "your", "weekend", "to", "be", "paged", "by", "past-you,",
+    "who", "had", "confidence,", "zero", "tests,", "and", "no", "rollback.",
+]
 
 
-def main() -> None:
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+def entry_text():
+    return " ".join(WORDS)
 
 
 if __name__ == "__main__":
-    main()
+    text = entry_text()
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print(text)
